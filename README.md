@@ -99,6 +99,27 @@ If you do not use HACS:
 
 ---
 
+## 🧪 Local Development & Testing
+
+To test local changes on Home Assistant alongside an existing production (HACS) installation without name collisions:
+
+1. Generate the isolated dev build (requires Node.js):
+   ```sh
+   node scripts/build-dev.mjs
+   ```
+   This creates `echo-music-card-dev.js` (gitignored), registered as `<echo-music-card-dev>` with `[EchoMusicCardDev]` console logs.
+2. Copy `echo-music-card-dev.js` to your Home Assistant configuration directory at `/config/www/echo-music-card-dev.js`.
+3. Add the resource under **Settings** > **Dashboards** > **Resources**:
+   - **URL**: `/local/echo-music-card-dev.js` *(bump a query param like `?v=2` after updates to bust browser cache)*
+   - **Type**: `JavaScript Module`
+4. Use `type: custom:echo-music-card-dev` in a test card:
+   ```yaml
+   type: custom:echo-music-card-dev
+   entity: media_player.spotify
+   ```
+
+---
+
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
