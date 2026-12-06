@@ -19,6 +19,7 @@ A high-fidelity, full-screen touch player card for [Home Assistant](https://www.
 - **Full Playback Controls**: Play/Pause with optimistic UI updates, Next, Previous, Shuffle, and Repeat mode cycling (Off, All, One).
 - **Volume & Mute**: Touch slider for volume adjustment and instant mute button.
 - **Header Bar**: Back button with configurable target path (`back_path`) and label (`back_label`), automatically hidden if no path is provided.
+- **Visual Configuration Editor**: Native Home Assistant UI form editor with `media_player` entity autocomplete, toggles, and live preview.
 - **Digital Clock**: Integrated live clock display.
 - **Responsive Fullscreen**: Adapts seamlessly to 100vh screens and desktop window sizes.
 
@@ -55,6 +56,8 @@ If the card does not appear in your HACS search yet:
 
 ## ⚙️ Configuration
 
+Echo Music Card supports full **visual configuration** directly in the Home Assistant dashboard editor (with `media_player` entity autocomplete and live preview) as well as YAML configuration.
+
 ### Minimal Example
 
 ```yaml
@@ -82,8 +85,6 @@ show_volume: true
 | `back_label` | `string` | `Zurück` | Custom label text for the back button. |
 | `show_clock` | `boolean` | `true` | Shows/hides the digital clock in the header. |
 | `show_volume` | `boolean` | `true` | Shows/hides the volume slider and mute button. |
-| `albumcolor_1_entity` | `string` | `null` | *(Optional)* Entity to override automatic color 1. |
-| `albumcolor_2_entity` | `string` | `null` | *(Optional)* Entity to override automatic color 2. |
 
 ---
 
@@ -96,6 +97,27 @@ If you do not use HACS:
 3. Add the resource under **Settings** > **Dashboards** > **Resources**:
    - **URL**: `/local/echo-music-card.js`
    - **Type**: `JavaScript Module`
+
+---
+
+## 🧪 Local Development & Testing
+
+To test local changes on Home Assistant alongside an existing production (HACS) installation without name collisions:
+
+1. Generate the isolated dev build (requires Node.js):
+   ```sh
+   node scripts/build-dev.mjs
+   ```
+   This creates `echo-music-card-dev.js` (gitignored), registered as `<echo-music-card-dev>` with `[EchoMusicCardDev]` console logs.
+2. Copy `echo-music-card-dev.js` to your Home Assistant configuration directory at `/config/www/echo-music-card-dev.js`.
+3. Add the resource under **Settings** > **Dashboards** > **Resources**:
+   - **URL**: `/local/echo-music-card-dev.js` *(bump a query param like `?v=2` after updates to bust browser cache)*
+   - **Type**: `JavaScript Module`
+4. Use `type: custom:echo-music-card-dev` in a test card:
+   ```yaml
+   type: custom:echo-music-card-dev
+   entity: media_player.spotify
+   ```
 
 ---
 
