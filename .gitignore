@@ -47,6 +47,7 @@ yarn-debug.log*
 yarn-error.log*
 dist/
 build/
+echo-music-card-dev.js
 
 # Python
 __pycache__/
