@@ -19,6 +19,7 @@ A high-fidelity, full-screen touch player card for [Home Assistant](https://www.
 - **Full Playback Controls**: Play/Pause with optimistic UI updates, Next, Previous, Shuffle, and Repeat mode cycling (Off, All, One).
 - **Volume & Mute**: Touch slider for volume adjustment and instant mute button.
 - **Header Bar**: Back button with configurable target path (`back_path`) and label (`back_label`), automatically hidden if no path is provided.
+- **Visual Configuration Editor**: Native Home Assistant UI form editor with `media_player` entity autocomplete, toggles, and live preview.
 - **Digital Clock**: Integrated live clock display.
 - **Responsive Fullscreen**: Adapts seamlessly to 100vh screens and desktop window sizes.
 
@@ -55,6 +56,8 @@ If the card does not appear in your HACS search yet:
 
 ## ⚙️ Configuration
 
+Echo Music Card supports full **visual configuration** directly in the Home Assistant dashboard editor (with `media_player` entity autocomplete and live preview) as well as YAML configuration.
+
 ### Minimal Example
 
 ```yaml
@@ -82,8 +85,6 @@ show_volume: true
 | `back_label` | `string` | `Zurück` | Custom label text for the back button. |
 | `show_clock` | `boolean` | `true` | Shows/hides the digital clock in the header. |
 | `show_volume` | `boolean` | `true` | Shows/hides the volume slider and mute button. |
-| `albumcolor_1_entity` | `string` | `null` | *(Optional)* Entity to override automatic color 1. |
-| `albumcolor_2_entity` | `string` | `null` | *(Optional)* Entity to override automatic color 2. |
 
 ---
 
